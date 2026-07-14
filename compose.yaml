@@ -1,0 +1,7 @@
+﻿services:
+  simdcalculationsapi:
+    image: simdcalculationsapi
+    build:
+      context: .
+      dockerfile: SimdCalculationsApi/Dockerfile
+
