@@ -1,8 +1,8 @@
-namespace SimdCalculations.Cpu;
+namespace SimdCalculations.Cpu.ComputeEngine;
 
 public interface ICpuComputeEngine<T> where T : struct
 {
-    public void Execute(ReadOnlySpan<int> left, ReadOnlySpan<int> right, Span<int> result,
+    public void Execute(int[] left, ReadOnlySpan<int> right, Span<int> result,
         OperationType operation);
-    void Execute(ReadOnlySpan<int> left, OperationType operation, ref int result);
+    void Execute(int[] left, OperationType operation, ref Int128 result);
 }

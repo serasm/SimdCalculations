@@ -1,4 +1,4 @@
-namespace PhysicalCoresHelper;
+namespace SimdCalculations.Cpu.Providers;
 
 internal static class LinuxNative
 {
@@ -14,11 +14,13 @@ internal static class LinuxNative
                     .Select(dir =>
                     {
                         string path = Path.Combine(dir, "topology", "core_id");
-                        return File.Exists(path) ? File.ReadAllText(path).Trim() : dir;
-                    });
+                        return File.Exists(path) ? File.ReadAllText(path).Trim() : null;
+                    })
+                    .Where(x => x != null)
+                    .Distinct()
+                    .Count();
 
-                int count = coreIds.Distinct().Count();
-                return count > 0 ? count : null;
+                return coreIds > 0 ? coreIds : null;
             }
         }
         catch

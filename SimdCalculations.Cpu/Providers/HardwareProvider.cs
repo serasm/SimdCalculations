@@ -1,8 +1,8 @@
 using System.Runtime.InteropServices;
 
-namespace PhysicalCoresHelper;
+namespace SimdCalculations.Cpu.Providers;
 
-internal class HardwareProvider
+public class HardwareProvider
 {
     private static readonly int OptimalCoreCount = CalculateOptimalCoreCount();
 

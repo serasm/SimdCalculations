@@ -1,6 +1,5 @@
-namespace SimdCalculations.Cpu.ComputeEngine;
+using SimdCalculations.Cpu.Providers;
 
-public partial class IntCpuComputeEngine : ICpuComputeEngine<int>
-{
-    
-}
+namespace SimdCalculations.Cpu.ComputeEngine.Int;
+
+public partial class IntCpuComputeEngine : ICpuComputeEngine<int> {}

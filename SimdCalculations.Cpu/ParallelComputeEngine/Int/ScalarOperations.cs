@@ -1,6 +1,9 @@
 namespace SimdCalculations.Cpu.ParallelComputeEngine.Int;
 
-public class ScalarOperations
+public partial class IntCpuParallelComputeEngine
 {
-    
+    public void ExecuteParallel(Span<int> left, int scalar, OperationType operation)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -4,8 +4,8 @@ namespace SimdCalculations.Cpu.ParallelComputeEngine.Int;
 
 public partial class IntCpuParallelComputeEngine : ICpuParallelComputeEngine<int>
 {
-    private readonly int _numBlocks;
-    private readonly ParallelOptions _parallelOptions;
+    public readonly int _numBlocks;
+    public readonly ParallelOptions _parallelOptions;
     
     public IntCpuParallelComputeEngine()
     {

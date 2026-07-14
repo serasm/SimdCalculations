@@ -1,11 +1,10 @@
 using System.Numerics;
-using SimdCalculations.Cpu.Providers;
 
-namespace SimdCalculations.Cpu.ComputeEngine;
+namespace SimdCalculations.Cpu.ComputeEngine.Int;
 
-public class TwoSpansOperations : ICpuComputeEngine<int>
+public partial class IntCpuComputeEngine
 {
-    public void Execute(ReadOnlySpan<int> left, ReadOnlySpan<int> right, Span<int> result, OperationType operation)
+    public void Execute(int[] left, ReadOnlySpan<int> right, Span<int> result, OperationType operation)
     {
         switch (operation)
         {
@@ -24,35 +23,6 @@ public class TwoSpansOperations : ICpuComputeEngine<int>
             default:
                 throw new ArgumentOutOfRangeException(nameof(operation), operation, null);
         }
-    }
-    
-    public void Execute(ReadOnlySpan<int> left, OperationType operation, ref long result)
-    {
-        int vectorSize = Vector<int>.Count;
-        int i = 0;
-
-        var add = Vector<long>.Zero;
-
-        for (; i <= left.Length - vectorSize; i += vectorSize)
-        {
-            Vector<int> vLeft = new Vector<int>(left.Slice(i, vectorSize));
-            Vector.Widen(vLeft, out Vector<long> lo, out Vector<long> hi);
-            add += lo + hi;
-        }
-
-        var remainingElementsLeft = left.Length - i;
-
-        if (remainingElementsLeft > 0)
-        {
-            Span<int> buffer = stackalloc int[vectorSize];
-            left.Slice(i).CopyTo(buffer);
-
-            Vector<int> vLeft = new Vector<int>(buffer);
-            Vector.Widen(vLeft, out Vector<long> lo, out Vector<long> hi);
-            add += lo + hi;
-        }
-
-        result = Vector.Sum(add);
     }
 
     private void ExecuteDivision(ReadOnlySpan<int> left, ReadOnlySpan<int> right, Span<int> result)

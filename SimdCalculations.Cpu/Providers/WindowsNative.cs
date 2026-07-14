@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace PhysicalCoresHelper;
+namespace SimdCalculations.Cpu.Providers;
 
 internal static class WindowsNative
 {
